@@ -1,4 +1,4 @@
-export const DEFAULT_WHATSAPP_NUMBER = "0601910837";
+export const DEFAULT_WHATSAPP_NUMBER = "060 191 0837";
 
 export function normalizeSouthAfricanWhatsAppNumber(phone: string): string {
   const digits = phone.replace(/\D/g, "");

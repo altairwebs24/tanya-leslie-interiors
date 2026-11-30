@@ -5,3 +5,5 @@
 - [x] Use “KR8 ENTITIES” as the sole public business name, with the new logo in the header and new image in the footer.
 - [x] Show the latest KR8 logo in the header, with the site content re-read after bucket edits.
 - [x] Switch the header logo to the new cobalt-blue KR8 ENTITIES mark, update every green accent to cobalt blue, and remove the footer logo.
+- [x] Add the newly uploaded interior photos to Projects and the shared public photo library.
+- [x] Update KR8 ENTITIES email and WhatsApp details across the website and shared content.

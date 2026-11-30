@@ -114,12 +114,13 @@ function SiteFooter() {
         <div className="footer-column footer-contact">
           <p className="footer-label">Visit & enquire</p>
           <p>{content.location}</p>
+          <a href={`mailto:${content.email}`}>{content.email} <ArrowUpRight aria-hidden="true" /></a>
           <a
             href={buildWhatsAppUrl(`Hello ${content.brandName}, I would like to enquire.`, content.whatsappNumber)}
             target="_blank"
             rel="noreferrer"
           >
-            WhatsApp <ArrowUpRight aria-hidden="true" />
+            WhatsApp · {content.whatsappNumber} <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
       </div>

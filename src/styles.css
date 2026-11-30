@@ -1057,6 +1057,17 @@
   line-height: 1.65;
 }
 
+.booking-contact-link {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--cobalt);
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .compact-hours {
   display: flex;
   justify-content: space-between;

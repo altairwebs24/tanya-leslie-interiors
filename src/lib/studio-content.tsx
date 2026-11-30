@@ -4,7 +4,7 @@ export const PUBLIC_STUDIO_BUCKET = "tanya-leslie-interiors";
 
 // Bump this when studio-content.json changes in the bucket, so the site
 // re-reads the file instead of a copy held by the content delivery cache.
-export const STUDIO_CONTENT_VERSION = "2026-11-23-2";
+export const STUDIO_CONTENT_VERSION = "2026-11-30-1";
 
 export interface StudioService {
   title: string;
@@ -34,6 +34,7 @@ export interface StudioContent {
   heroDescription: string;
   studioIntro: string;
   location: string;
+  email: string;
   whatsappNumber: string;
   services: StudioService[];
   projects: StudioProject[];
@@ -53,7 +54,8 @@ export const defaultStudioContent: StudioContent = {
   studioIntro:
     "From made-to-measure storage to warm, considered living spaces, we bring your ideas together with thoughtful detail and a personal touch.",
   location: "33 Richards Rd, Midrand, 1685, South Africa",
-  whatsappNumber: "0601910837",
+  email: "support@kr8-entities.co.za",
+  whatsappNumber: "060 191 0837",
   services: [
     {
       title: "Built-in wardrobes",
@@ -130,6 +132,66 @@ export const defaultStudioContent: StudioContent = {
       image: "images/custom-drapery.jpg",
       description: "Full-length drapery adds softness and a tailored finish to the room.",
     },
+    {
+      title: "A line of quiet contrast",
+      category: "Media wall",
+      image: "images/media-wall-slat-detail.jpg",
+      description: "A clean-lined media wall pairs a floating cabinet with subtle vertical texture.",
+    },
+    {
+      title: "A seat for slowing down",
+      category: "Living room",
+      image: "images/living-room-chair.jpg",
+      description: "A sculptural lounge chair brings a soft, welcoming note to a considered room.",
+    },
+    {
+      title: "The softer side of a bedroom",
+      category: "Bedroom",
+      image: "images/walnut-bedroom-retreat.jpg",
+      description: "Layered upholstery and warm timber create a restful bedroom retreat.",
+    },
+    {
+      title: "A place for the whole room",
+      category: "Media wall",
+      image: "images/media-wall-open-living.jpg",
+      description: "A tailored television wall brings storage, lighting and the living room together.",
+    },
+    {
+      title: "The evening screen",
+      category: "TV feature wall",
+      image: "images/modern-tv-feature.jpg",
+      description: "Warm lighting and crisp cabinetry give this television wall a quiet presence.",
+    },
+    {
+      title: "A framed moment",
+      category: "TV feature wall",
+      image: "images/white-slat-tv-wall.jpg",
+      description: "Pale cabinetry and vertical detailing frame a simple, comfortable viewing space.",
+    },
+    {
+      title: "Light, simple, considered",
+      category: "Living room",
+      image: "images/neutral-tv-shelving.jpg",
+      description: "Open shelving and a low media unit keep this living space calm and uncluttered.",
+    },
+    {
+      title: "A kitchen with room to move",
+      category: "Kitchen cabinetry",
+      image: "images/contemporary-kitchen-cabinets.jpg",
+      description: "Full-height cabinetry keeps a contemporary kitchen streamlined and practical.",
+    },
+    {
+      title: "The heart of the home",
+      category: "Kitchen",
+      image: "images/kitchen-island.jpg",
+      description: "A generous island and warm cabinetry make space for cooking and gathering.",
+    },
+    {
+      title: "A calm morning ritual",
+      category: "Bedroom",
+      image: "images/serene-bedroom.jpg",
+      description: "Soft lighting and upholstered details set an easy, restful tone for the bedroom.",
+    },
   ],
   hours: [
     { day: "Monday – Thursday", time: "09:00 – 16:30" },
@@ -165,6 +227,7 @@ export function mergeStudioContent(remote: Partial<StudioContent> | null | undef
     heroDescription: pickString(remote.heroDescription, defaultStudioContent.heroDescription),
     studioIntro: pickString(remote.studioIntro, defaultStudioContent.studioIntro),
     location: pickString(remote.location, defaultStudioContent.location),
+    email: pickString(remote.email, defaultStudioContent.email),
     whatsappNumber: pickString(remote.whatsappNumber, defaultStudioContent.whatsappNumber),
     services: Array.isArray(remote.services) ? remote.services : defaultStudioContent.services,
     projects: Array.isArray(remote.projects) ? remote.projects : defaultStudioContent.projects,

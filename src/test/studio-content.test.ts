@@ -21,4 +21,28 @@ describe("studio content helpers", () => {
     expect(merged.services).toEqual(defaultStudioContent.services);
     expect(merged.projects).toEqual(defaultStudioContent.projects);
   });
+
+  it("uses the updated KR8 ENTITIES contact details", () => {
+    expect(defaultStudioContent.email).toBe("support@kr8-entities.co.za");
+    expect(defaultStudioContent.whatsappNumber).toBe("060 191 0837");
+  });
+
+  it("includes all ten newly supplied interior photos in Projects", () => {
+    const newProjectImages = [
+      "images/media-wall-slat-detail.jpg",
+      "images/living-room-chair.jpg",
+      "images/walnut-bedroom-retreat.jpg",
+      "images/media-wall-open-living.jpg",
+      "images/modern-tv-feature.jpg",
+      "images/white-slat-tv-wall.jpg",
+      "images/neutral-tv-shelving.jpg",
+      "images/contemporary-kitchen-cabinets.jpg",
+      "images/kitchen-island.jpg",
+      "images/serene-bedroom.jpg",
+    ];
+
+    expect(defaultStudioContent.projects.map((project) => project.image)).toEqual(
+      expect.arrayContaining(newProjectImages),
+    );
+  });
 });

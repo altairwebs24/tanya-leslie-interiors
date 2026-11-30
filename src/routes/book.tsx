@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Clock3, MapPin } from "lucide-react";
+import { Clock3, Mail, MapPin, MessageCircle } from "lucide-react";
 
 import { BookingForm } from "@/components/booking-form";
 import { SectionHeading, StudioSiteLayout } from "@/components/studio-site";
+import { buildWhatsAppUrl } from "@/lib/booking";
 import { defaultStudioContent, publicStorageUrl, useStudioContent } from "@/lib/studio-content";
 
 const bookingImage = publicStorageUrl(defaultStudioContent.heroImage);
@@ -60,6 +61,29 @@ function BookingPage() {
                 <div>
                   <p className="footer-label">Visit us</p>
                   <p>{content.location}</p>
+                </div>
+              </div>
+              <div className="booking-contact-item">
+                <Mail aria-hidden="true" />
+                <div>
+                  <p className="footer-label">Email us</p>
+                  <a className="booking-contact-link" href={`mailto:${content.email}`}>
+                    {content.email}
+                  </a>
+                </div>
+              </div>
+              <div className="booking-contact-item">
+                <MessageCircle aria-hidden="true" />
+                <div>
+                  <p className="footer-label">WhatsApp</p>
+                  <a
+                    className="booking-contact-link"
+                    href={buildWhatsAppUrl(`Hello ${content.brandName}, I would like to enquire.`, content.whatsappNumber)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {content.whatsappNumber}
+                  </a>
                 </div>
               </div>
               <div className="booking-contact-item">
